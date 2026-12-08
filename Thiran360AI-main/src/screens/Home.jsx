@@ -819,25 +819,104 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div ref={statsRef} id="stats" className="t360-stats-grid" style={styles.statsSection}>
+                {/* ===== REDESIGNED STATS CARD (scoped: t360-statsv2-*) ===== */}
+                <div ref={statsRef} id="stats" className="t360-statsv2">
+                  <style>{`
+                    .t360-statsv2 {
+                      margin-top: 48px;
+                      display: grid;
+                      grid-template-columns: repeat(4, 1fr);
+                      gap: 16px;
+                      padding: 16px;
+                      border-radius: 24px;
+                      background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 100%);
+                      border: 1px solid rgba(125, 211, 252, 0.25);
+                      box-shadow: 0 24px 48px -16px rgba(12, 74, 110, 0.45);
+                    }
+                    .t360-statsv2-cell {
+                      position: relative;
+                      display: flex;
+                      flex-direction: column;
+                      gap: 6px;
+                      padding: 22px 22px 20px;
+                      border-radius: 16px;
+                      background: rgba(255, 255, 255, 0.06);
+                      border: 1px solid rgba(186, 230, 253, 0.14);
+                      overflow: hidden;
+                      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+                    }
+                    .t360-statsv2-cell::before {
+                      content: '';
+                      position: absolute;
+                      top: 0;
+                      left: 22px;
+                      width: 36px;
+                      height: 3px;
+                      border-radius: 0 0 4px 4px;
+                      background: #38bdf8;
+                    }
+                    .t360-statsv2-cell:hover {
+                      transform: translateY(-4px);
+                      background: rgba(255, 255, 255, 0.1);
+                      border-color: rgba(125, 211, 252, 0.4);
+                    }
+                    .t360-statsv2-icon {
+                      width: 46px;
+                      height: 46px;
+                      border-radius: 14px;
+                      display: inline-flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 1.35rem;
+                      background: rgba(56, 189, 248, 0.16);
+                      border: 1px solid rgba(125, 211, 252, 0.3);
+                      margin-bottom: 10px;
+                    }
+                    .t360-statsv2-number {
+                      font-family: 'Plus Jakarta Sans', sans-serif;
+                      font-size: 2.6rem;
+                      font-weight: 800;
+                      line-height: 1;
+                      color: #ffffff;
+                      font-variant-numeric: tabular-nums;
+                    }
+                    .t360-statsv2-suffix {
+                      color: #38bdf8;
+                    }
+                    .t360-statsv2-label {
+                      margin: 0;
+                      font-size: 0.9rem;
+                      font-weight: 600;
+                      color: #bae6fd;
+                      letter-spacing: 0.01em;
+                    }
+                    @media (max-width: 900px) {
+                      .t360-statsv2 { grid-template-columns: repeat(2, 1fr); }
+                    }
+                    @media (max-width: 420px) {
+                      .t360-statsv2 { gap: 12px; padding: 12px; }
+                      .t360-statsv2-cell { padding: 18px 16px 16px; }
+                      .t360-statsv2-number { font-size: 2.1rem; }
+                    }
+                  `}</style>
+
                   {[
                     { number: '60+', label: 'Projects Completed', icon: '🎯', suffix: '' },
                     { number: '40+', label: 'Global Partnerships', icon: '🤝', suffix: '' },
                     { number: '48+', label: 'Expert Team Members', icon: '👥', suffix: '' },
                     { number: '5', label: 'Years of Excellence', icon: '⭐', suffix: '+' }
                   ].map((stat, i) => (
-                    <div key={i} style={styles.statItem}>
-                      <div style={styles.statTop}>
-                        <span style={{ fontSize: '1.35rem' }}>{stat.icon}</span>
-                        <span style={styles.statNumber}>
-                          <Counter end={parseInt(stat.number, 10)} />
-                          {stat.suffix}
-                        </span>
+                    <div key={i} className="t360-statsv2-cell">
+                      <div className="t360-statsv2-icon">{stat.icon}</div>
+                      <div className="t360-statsv2-number">
+                        <Counter end={parseInt(stat.number, 10)} />
+                        <span className="t360-statsv2-suffix">{stat.suffix}</span>
                       </div>
-                      <p style={styles.statLabel}>{stat.label}</p>
+                      <p className="t360-statsv2-label">{stat.label}</p>
                     </div>
                   ))}
                 </div>
+                {/* ===== END REDESIGNED STATS CARD ===== */}
               </div>
             </section>
 
